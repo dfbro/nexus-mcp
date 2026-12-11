@@ -1,5 +1,7 @@
 # Nexus MCP
 
+[![CI](https://github.com/dfbro/nexus-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/dfbro/nexus-mcp/actions/workflows/ci.yml)
+
 A lean, Cloudflare-Tunnel-ready MCP server (`streamable-http`) built on `mcp >= 2.3.0` with:
 - **Isolated workspace sessions** (`session_open`, `session_list`, `session_close`) so concurrent chats never collide
 - **Shell execution** (`shell_exec`, `shell_job`) with process-group timeouts, background/PTY jobs, and output compression
@@ -58,7 +60,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Contributing
 
-1. Branch off `main` (e.g. `feat/my-change`, `fix/bug-name`).
+1. Branch off `main` (e.g. `feature/my-change`, `fix/bug-name`, `chore/cleanup`).
 2. Use Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `perf(scope): ...`, `chore(scope): ...`).
 3. Open a pull request against `main` and ensure CI passes before merging.
 
