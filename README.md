@@ -55,3 +55,10 @@ nexus-mcp --port 8010 --stateless
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
+
+## Contributing
+
+1. Branch off `main` (e.g. `feat/my-change`, `fix/bug-name`).
+2. Use Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `perf(scope): ...`, `chore(scope): ...`).
+3. Open a pull request against `main` and ensure CI passes before merging.
+
