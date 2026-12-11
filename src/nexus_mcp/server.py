@@ -16,9 +16,11 @@ from nexus_mcp.slices.sessions.manager import SessionManager
 
 SERVER_INSTRUCTIONS = (
     "Nexus MCP uses isolated workspace sessions so concurrent chats never collide. "
-    "MANDATORY FIRST STEP: Before calling shell_exec, fs_*, or skill tools, you MUST call "
+    "MANDATORY FIRST STEP: Before calling shell_exec, fs_*, presign_asset, or skill tools, you MUST call "
     "session_open(directory=...) to select your working directory and obtain a session_id "
-    "(or call session_list() to resume an existing one). Pass that session_id on every call."
+    "(or call session_list() to resume an existing one). Pass that session_id on every call. "
+    "To visually inspect remote images or fetch large binaries, call presign_asset(session_id, path, one_shot=True) "
+    "and download the returned URL, or fall back to fs_read_chunk."
 )
 
 
