@@ -1,24 +1,36 @@
 # Nexus MCP
 
 A lean, Cloudflare-Tunnel-ready MCP server (`streamable-http`) built on `mcp >= 2.3.0` with:
-- **Shell execution** (`shell_exec`) with process-group timeouts & output bounding
-- **Filesystem access** (`fs_read`, `fs_write`, `fs_edit`, `fs_find`)
+- **Isolated workspace sessions** (`session_open`, `session_list`, `session_close`) so concurrent chats never collide
+- **Shell execution** (`shell_exec`, `shell_job`) with process-group timeouts, background/PTY jobs, and output compression
+- **Filesystem access** (`fs_read`, `fs_read_chunk`, `fs_write`, `fs_edit`, `fs_find`)
+- **Presigned asset serving** (`presign_asset`) for temporary token-gated `/assets/<token>/<filename>` downloads over your tunnel
 - **Skills & Agent-Behavior discovery** (`discover_skills`, `load_skill`) with progressive disclosure
 - **Dynamic MCP discovery & proxy** (`mcp_discover`, `mcp_call`) to inspect and call other local/configured MCP servers on demand
 
 ## Quick Start
 
-Run with the existing `.venv` or create a dedicated venv with `uv`:
+Create a virtual environment and install dependencies:
 
 ```bash
-cd /home/user-df69ce/nexus-mcp
-/home/user-df69ce/gemini-antigravity-bridge/.venv/bin/python -m pip --version 2>/dev/null || true
-PYTHONPATH=src /home/user-df69ce/gemini-antigravity-bridge/.venv/bin/python -m nexus_mcp.server --port 8010 --stateless
+git clone https://github.com/dfbro/nexus-mcp.git
+cd nexus-mcp
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Or install in editable mode into a venv:
+Run the server:
+
 ```bash
-uv venv && uv pip install --offline -e .
+cp .env.example .env
+PYTHONPATH=src python -m nexus_mcp.server --port 8010 --stateless
+```
+
+Or install in editable mode:
+
+```bash
+pip install -e .
 nexus-mcp --port 8010 --stateless
 ```
 
@@ -26,13 +38,20 @@ nexus-mcp --port 8010 --stateless
 
 1. Start `nexus-mcp` on localhost (stateless mode recommended behind proxies/tunnels):
    ```bash
-   NEXUS_AUTH_TOKEN="your-secret-token" PYTHONPATH=src /home/user-df69ce/gemini-antigravity-bridge/.venv/bin/python -m nexus_mcp.server --host 127.0.0.1 --port 8010 --stateless
+   NEXUS_AUTH_TOKEN="your-secret-token" PYTHONPATH=src python -m nexus_mcp.server --host 127.0.0.1 --port 8010 --stateless
    ```
 2. Point your Cloudflare Tunnel ingress to `http://127.0.0.1:8010`:
    ```bash
    cloudflared tunnel --url http://127.0.0.1:8010
    ```
-3. Connect Gemini (or any MCP client) using the URL:
+3. Connect your MCP client using the tunnel URL:
    - Endpoint (with token): `https://<your-tunnel-domain>/mcp?token=your-secret-token` (also accepts `?key=` or `Authorization: Bearer ...`)
    - Endpoint (no token): `https://<your-tunnel-domain>/mcp`
    - Health check: `https://<your-tunnel-domain>/health`
+   - Presigned assets: `presign_asset` infers `https://<your-tunnel-domain>` automatically from `X-Forwarded-Proto` / `Host` (or set `NEXUS_PUBLIC_URL` in `.env`).
+
+## Running Tests
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
