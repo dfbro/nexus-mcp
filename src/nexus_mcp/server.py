@@ -20,7 +20,9 @@ SERVER_INSTRUCTIONS = (
     "session_open(directory=...) to select your working directory and obtain a session_id "
     "(or call session_list() to resume an existing one). Pass that session_id on every call. "
     "To visually inspect remote images or fetch large binaries, call presign_asset(session_id, path, one_shot=True) "
-    "and download the returned URL, or fall back to fs_read_chunk."
+    "and download the returned URL, or fall back to fs_read_chunk. "
+    "GIT WORKFLOW: For any repo edit, branch off main using feature/, fix/, chore/, docs/, refactor/, or perf/ "
+    "prefixes, commit with Conventional Commits (e.g. feat(scope): ...), open a PR, wait for CI, and merge."
 )
 
 
