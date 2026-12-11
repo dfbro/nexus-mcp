@@ -7,13 +7,13 @@ from pathlib import Path
 
 from starlette.testclient import TestClient
 
-from nexus_mcp.compress import compress_shell_output
 from nexus_mcp.config import NexusConfig, load_dotenv
 from nexus_mcp.server import create_http_app
-from nexus_mcp.sessions import SessionManager
-from nexus_mcp.tools.filesystem import fs_edit, fs_find, fs_read, fs_read_chunk, fs_write
-from nexus_mcp.tools.shell import shell_exec, shell_job
-from nexus_mcp.tools.skills import discover_skills, load_skill
+from nexus_mcp.slices.filesystem.service import fs_edit, fs_find, fs_read, fs_read_chunk, fs_write
+from nexus_mcp.slices.sessions.manager import SessionManager
+from nexus_mcp.slices.shell.compress import compress_shell_output
+from nexus_mcp.slices.shell.service import shell_exec, shell_job
+from nexus_mcp.slices.skills.service import discover_skills, load_skill
 
 
 class TestNexusMCP(unittest.IsolatedAsyncioTestCase):

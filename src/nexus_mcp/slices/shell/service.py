@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-from nexus_mcp.compress import compress_shell_output
+from nexus_mcp.slices.shell.compress import compress_shell_output
 
 MAX_JOB_BUF_BYTES = 1_048_576  # 1 MiB cap per stream
 
