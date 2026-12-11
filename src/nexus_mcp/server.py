@@ -19,6 +19,8 @@ SERVER_INSTRUCTIONS = (
     "MANDATORY FIRST STEP: Before calling shell_exec, fs_*, presign_asset, or skill tools, you MUST call "
     "session_open(directory=...) to select your working directory and obtain a session_id "
     "(or call session_list() to resume an existing one). Pass that session_id on every call. "
+    "STYLE & CODING: Prioritize loading and using `caveman` (terse output) and `ponytail` (minimal YAGNI diffs) "
+    "via load_skill(session_id, ...) when available. "
     "To visually inspect remote images or fetch large binaries, call presign_asset(session_id, path, one_shot=True) "
     "and download the returned URL, or fall back to fs_read_chunk. "
     "GIT WORKFLOW: For any repo edit, branch off main using feature/, fix/, chore/, docs/, refactor/, or perf/ "
